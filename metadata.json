@@ -1,0 +1,6 @@
+{
+  "name": "Forgotten Composers - Orchestral Music 1850-1950",
+  "description": "A simple contents page linking to regional guides on forgotten orchestral composers from 1850 to 1950.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
