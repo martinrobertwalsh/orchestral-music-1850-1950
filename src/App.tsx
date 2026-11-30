@@ -22,9 +22,10 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 </div>
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
-<nav aria-label="Information" className="absolute inset-x-0 bottom-[15%] flex justify-center gap-3 z-10">{(['Welcome','Contact'] as const).map(label=><button key={label} type="button" onClick={()=>label==='Welcome'?setWelcome(true):setContact(true)} className="w-28 min-h-8 px-2 py-1 rounded border border-stone-300 bg-white shadow-md font-serif text-sm font-bold tracking-wider uppercase text-stone-700 hover:text-amber-800 cursor-pointer">{label}</button>)}</nav><nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[25%] z-10 py-4">
-  <ul className="mx-auto flex max-w-4xl flex-nowrap justify-center gap-2 px-3 sm:gap-5">
-    {DEFAULT_ENTRIES.map(entry => {
+<nav aria-label="Information" className="absolute inset-x-0 bottom-[4%] flex justify-center gap-3 z-10">{(['Welcome','Contact'] as const).map(label=><button key={label} type="button" onClick={()=>label==='Welcome'?setWelcome(true):setContact(true)} className="w-28 min-h-8 px-2 py-1 rounded border border-stone-300 bg-white shadow-md font-serif text-sm font-bold tracking-wider uppercase text-stone-700 hover:text-amber-800 cursor-pointer">{label}</button>)}</nav><nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
+  <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
+  {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
+    {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
         <img
           src={import.meta.env.BASE_URL + 'cloth-flags/' + entry.id + '.webp'}
@@ -39,13 +40,14 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
       </>;
       const style = 'flex w-full flex-col items-center transition-transform';
 
-      return <li key={entry.id} className="min-w-0 flex-1 basis-0">
+      return <li key={entry.id} className="min-w-0 w-[20vw] max-w-[110px] sm:max-w-[130px] shrink-0">
         {entry.url
           ? <a href={entry.url} className={style + ' hover:scale-105 focus-visible:outline-2 focus-visible:outline-amber-300'}>{content}</a>
           : <div aria-disabled="true" className={style + ' opacity-60'}>{content}</div>}
       </li>;
     })}
-  </ul>
+  </ul>)}
+  </div>
 </nav>
 </section>
 <WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/><ContactModal isOpen={contact} onClose={()=>setContact(false)}/></div>;}
