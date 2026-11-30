@@ -25,7 +25,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
     {DEFAULT_ENTRIES.map(entry => {
       const content = <>
         <img
-          src={import.meta.env.BASE_URL + 'cloth-flags/' + entry.id + '.png'}
+          src={import.meta.env.BASE_URL + 'cloth-flags/' + entry.id + '.webp'}
           alt=""
           width="150"
           height="100"
