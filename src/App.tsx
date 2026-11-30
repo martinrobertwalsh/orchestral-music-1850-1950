@@ -24,7 +24,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 
 <nav aria-label="Information" className="absolute inset-x-0 bottom-[4%] flex justify-center gap-3 z-10">{(['Welcome','Contact'] as const).map(label=><button key={label} type="button" onClick={()=>label==='Welcome'?setWelcome(true):setContact(true)} className="w-28 min-h-8 px-2 py-1 rounded border border-stone-300 bg-white shadow-md font-serif text-sm font-bold tracking-wider uppercase text-stone-700 hover:text-amber-800 cursor-pointer">{label}</button>)}</nav><nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
-  {[['germany','france','belgium','russia'],['austria','great-britain','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
+  {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
         <img
