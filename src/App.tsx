@@ -165,16 +165,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FCFAF7] text-[#1C1917]">
-      <main className="mx-auto max-w-3xl px-6 py-16 sm:px-10 sm:py-24">
-        <header className="border-b border-[#E5E0D8] pb-10">
-          <p className="text-sm text-[#78716C]">Contents</p>
-          <h1 className="mt-3 font-serif text-[clamp(2.125rem,4.5vw,3.25rem)] font-medium leading-[1.15] tracking-tight text-[#1C1917]">
-            Forgotten Composers
-          </h1>
-          <p className="mt-2 font-serif text-xl italic text-[#57534E] sm:text-2xl">
-            Orchestral Music 1850–1950
-          </p>
-        </header>
+      <section className="relative w-full overflow-hidden aspect-[5/1] min-h-36" aria-label="Forgotten Composers">
+ <img src={import.meta.env.BASE_URL+'music-banner.png'} alt="" className="absolute right-0 top-0 h-full w-[125%] max-w-none object-fill"/>
+ <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center font-serif" style={{background:'radial-gradient(ellipse at center,rgba(248,230,201,.96) 0%,rgba(248,230,201,.86) 34%,transparent 70%)'}}>
+ <h1 className="text-[clamp(1.7rem,5vw,7rem)] font-bold leading-none text-[#171310]">Forgotten Composers</h1>
+ <p className="text-[clamp(1rem,2.6vw,3.5rem)] italic leading-none text-[#4C2919]">Orchestral Music 1850–1950</p>
+ </div></section>
+ <main className="mx-auto max-w-3xl px-6 py-10 sm:px-10 sm:py-14">
+        <p className="pb-4 text-sm text-[#78716C]">Contents</p>
 
         <section aria-label="Regional guides" className="mt-2">
           <ol className="divide-y divide-[#E5E0D8] border-b border-[#E5E0D8]">
