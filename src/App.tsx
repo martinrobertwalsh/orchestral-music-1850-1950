@@ -23,7 +23,7 @@ function CountryFlag({country}:{country:string}) {
 
 export default function App(){return <div className="min-h-screen bg-[#FCFAF7] text-[#1C1917]">
 <section className="relative w-full h-[clamp(12rem,23vw,25rem)] overflow-hidden" aria-label="Queen’s Hall">
-<img src={import.meta.env.BASE_URL+'queens-hall.jpg'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
+<img src={import.meta.env.BASE_URL+'queens-hall.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center font-serif bg-black/35 text-white px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
 <h1 className="text-[clamp(1.7rem,5vw,7rem)] font-bold leading-none">Forgotten Composers</h1>
 <p className="text-[clamp(1rem,2.6vw,3.5rem)] italic leading-none">Orchestral Music 1850–1950</p>
