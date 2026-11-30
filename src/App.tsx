@@ -7,6 +7,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
   { id: 'germany', country: 'Germany', url: 'https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/' },
   { id: 'austria', country: 'Austria', url: 'https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/' },
   { id: 'france', country: 'France', url: 'https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/' },
+  { id: 'russia', country: 'Russia', url: 'https://martinrobertwalsh.github.io/russian-orchestral-music-1850-1950/' },
   { id: 'usa', country: 'USA', url: 'https://martinrobertwalsh.github.io/american-orchestral-music-1850-1950/' },
 ];
 
