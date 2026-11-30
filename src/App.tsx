@@ -31,7 +31,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
           height="100"
           className="block aspect-[3/2] w-full object-contain drop-shadow-md"
         />
-        <span className="mt-2 block text-center font-serif text-[10px] leading-tight font-semibold text-[#e5c16b] [text-shadow:0_1px_4px_#000] sm:text-sm">
+        <span className="mt-2 block text-center font-serif text-xs leading-tight font-normal text-[#e5c16b] [text-shadow:0_1px_4px_#000] sm:text-lg">
           {entry.country}
         </span>
       </>;
