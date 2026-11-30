@@ -12,7 +12,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
 
 export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
 <section className="relative w-full min-h-[100svh] min-h-[max(100svh,36rem)] overflow-hidden" aria-label="Queen’s Hall">
-<img src={import.meta.env.BASE_URL+'queens-hall-full.jpg'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
+<img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div className="absolute inset-0 bg-black/15"/>
 <div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-5 sm:gap-7 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
 <h1 className="text-[clamp(1.65rem,3.3vw,3.5rem)] font-bold leading-none text-white">Forgotten Composers</h1>
