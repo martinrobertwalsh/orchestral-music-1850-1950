@@ -11,7 +11,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
 ];
 
 
-function CountryFlag({country}:{country:string}) {
+function CountryFlag({country,background=false}:{country:string;background?:boolean}) {
  const key=country.toLowerCase();
  let artwork;
  if(/britain|united kingdom|uk/.test(key)) artwork=<><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="white" strokeWidth="9"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" strokeWidth="4"/><path d="M30 0V40M0 20H60" stroke="white" strokeWidth="14"/><path d="M30 0V40M0 20H60" stroke="#C8102E" strokeWidth="8"/></>;
@@ -20,7 +20,7 @@ function CountryFlag({country}:{country:string}) {
  else if(/france/.test(key)) artwork=<><rect width="60" height="40" fill="white"/><path fill="#002395" d="M0 0H20V40H0z"/><path fill="#ED2939" d="M40 0H60V40H40z"/></>;
  else if(/usa|united states|america/.test(key)) artwork=<><rect width="60" height="40" fill="white"/>{Array.from({length:7},(_,i)=><rect key={i} y={i*40/6.5} width="60" height={40/13} fill="#B22234"/>)}<rect width="25" height="22" fill="#3C3B6E"/>{Array.from({length:20},(_,i)=><circle key={i} cx={3+(i%5)*4.7} cy={3+Math.floor(i/5)*5.2} r="0.85" fill="white"/>)}</>;
  else return null;
- return <svg aria-hidden="true" viewBox="0 0 60 40" className="inline-block w-6 h-4 mr-3 align-middle shrink-0 overflow-hidden">{artwork}</svg>;
+ return <svg aria-hidden="true" viewBox="0 0 60 40" preserveAspectRatio={background?"xMidYMid slice":"xMidYMid meet"} className={background?"absolute inset-0 w-full h-full":"inline-block w-6 h-4 mr-3 align-middle shrink-0 overflow-hidden"}>{artwork}</svg>;
 }
 
 
@@ -32,4 +32,4 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 <p className="text-[clamp(1rem,2.6vw,3.5rem)] italic leading-none">Orchestral Music 1850–1950</p>
 </div></section><nav aria-label="Information" className="flex justify-center gap-3 py-3 border-y border-stone-300 bg-[#FAF8F5]">{(['Welcome','Contact'] as const).map(label=><button key={label} type="button" onClick={()=>label==='Welcome'?setWelcome(true):setContact(true)} className="w-28 min-h-8 px-2 py-1 rounded border border-stone-300 bg-white shadow-md font-serif text-sm font-bold tracking-wider uppercase text-stone-700 hover:text-amber-800 cursor-pointer">{label}</button>)}</nav>
 <main className="mx-auto max-w-3xl px-6 py-10 sm:px-10 sm:py-14"><p className="pb-4 text-sm text-[#78716C]">Contents</p>
-<nav aria-label="Regional guides"><ul className="divide-y divide-[#E5E0D8] border-b border-[#E5E0D8]">{DEFAULT_ENTRIES.map(entry=><li key={entry.id} className="py-5 sm:py-6">{entry.url?<a href={entry.url} className="block rounded font-serif text-2xl sm:text-[1.75rem] hover:text-[#1E3A5F] focus-visible:outline-2 focus-visible:outline-[#1E3A5F]"><CountryFlag country={entry.country}/>{entry.country}</a>:<span className="font-serif text-2xl sm:text-[1.75rem] text-[#78716C]"><CountryFlag country={entry.country}/>{entry.country}</span>}</li>)}</ul></nav></main><WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/><ContactModal isOpen={contact} onClose={()=>setContact(false)}/></div>;}
+<nav aria-label="Regional guides"><ul className="grid gap-5 sm:grid-cols-2">{DEFAULT_ENTRIES.map(entry=>{const content=<><CountryFlag country={entry.country} background/><span className="absolute inset-0 bg-black/25"/><span className="relative z-10 rounded bg-[#FCFAF7]/90 px-6 py-2 font-serif text-2xl sm:text-3xl font-bold text-stone-900 shadow-sm">{entry.country}</span></>;const style="relative isolate flex min-h-32 sm:min-h-40 items-center justify-center overflow-hidden rounded-lg border-2 border-stone-300 shadow-lg transition-transform";return <li key={entry.id}>{entry.url?<a href={entry.url} className={style+' hover:scale-[1.02] hover:border-amber-900 focus-visible:outline-2 focus-visible:outline-amber-800'}>{content}</a>:<div aria-disabled="true" className={style+' opacity-60'}>{content}</div>}</li>})}</ul></nav></main><WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/><ContactModal isOpen={contact} onClose={()=>setContact(false)}/></div>;}
