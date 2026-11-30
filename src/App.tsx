@@ -5,6 +5,7 @@ import type {ContentsEntry} from './types';
 const DEFAULT_ENTRIES: ContentsEntry[] = [
   { id: 'great-britain', country: 'Great Britain', url: 'https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/' },
   { id: 'france', country: 'France', url: 'https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/' },
+  { id: 'belgium', country: 'Belgium', url: 'https://martinrobertwalsh.github.io/belgian-orchestral-music-1850-1950/' },
   { id: 'austria', country: 'Austria', url: 'https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/' },
   { id: 'russia', country: 'Russia', url: 'https://martinrobertwalsh.github.io/russian-orchestral-music-1850-1950/' },
   { id: 'usa', country: 'USA', url: 'https://martinrobertwalsh.github.io/american-orchestral-music-1850-1950/' },
