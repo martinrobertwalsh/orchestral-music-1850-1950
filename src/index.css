@@ -24,3 +24,7 @@ html.archival-popup-open,body.archival-popup-open{overflow:hidden!important;over
 .fixed.inset-0 .overflow-y-auto{min-height:0;overscroll-behavior:contain}
 
 .manuscript-paper{min-height:calc(100vh - clamp(12rem,23vw,25rem));background-color:#f3ebdc;background-image:radial-gradient(ellipse at 20% 15%,rgba(255,253,246,.7),transparent 65%),radial-gradient(ellipse at 85% 90%,rgba(192,157,101,.13),transparent 70%),linear-gradient(100deg,rgba(229,210,175,.22),rgba(255,252,242,.35) 45%,rgba(229,210,175,.18));}
+
+/* Keep the page fixed horizontally while carousels scroll within their own tracks. */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+#root{width:100%;min-width:0;overflow-x:clip}
