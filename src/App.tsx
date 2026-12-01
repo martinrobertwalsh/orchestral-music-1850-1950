@@ -27,18 +27,11 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
   {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
-        <img
-          src={import.meta.env.BASE_URL + 'cloth-flags/' + entry.id + '.webp'}
-          alt=""
-          width="150"
-          height="100"
-          className="block aspect-[3/2] w-full object-contain drop-shadow-md"
-        />
-        <span className="mt-2 block text-center font-serif text-xs leading-tight font-normal text-[#e5c16b] [text-shadow:0_1px_4px_#000] sm:text-lg">
+        <span className="block text-center font-serif text-xs leading-tight font-normal text-[#e5c16b] [text-shadow:0_1px_4px_#000] sm:text-lg">
           {entry.country}
         </span>
       </>;
-      const style = 'flex w-full flex-col items-center transition-transform';
+      const style = 'flex w-full min-h-14 items-center justify-center rounded px-2 py-4 transition-transform';
 
       return <li key={entry.id} className="min-w-0 w-[20vw] max-w-[110px] sm:max-w-[130px] shrink-0">
         {entry.url
