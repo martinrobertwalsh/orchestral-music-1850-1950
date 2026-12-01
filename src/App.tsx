@@ -27,7 +27,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
   {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
-        <span className="block text-center font-serif text-[15px] leading-tight font-normal text-white [text-shadow:0_1px_4px_#000] sm:text-[22.5px]">
+        <span className="block text-center font-serif text-[18.75px] leading-tight font-normal text-white [text-shadow:0_1px_4px_#000] sm:text-[28.125px]">
           {entry.country}
         </span>
       </>;
