@@ -30,3 +30,5 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 #root{width:100%;min-width:0;overflow-x:clip}
 
 nav[aria-label="Regional guides"] a span,nav[aria-label="Information"] button{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:normal}
+
+#country-menu-title+button,dialog[aria-labelledby="country-menu-title"] a{font-family:"Cormorant Garamond",Georgia,serif}
