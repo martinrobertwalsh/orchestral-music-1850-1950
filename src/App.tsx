@@ -3,7 +3,7 @@ import {WelcomeModal} from './components/WelcomeModal';
 import {ContactModal} from './components/ContactModal';
 import type {ContentsEntry} from './types';
 const DEFAULT_ENTRIES: ContentsEntry[] = [
-  { id: 'great-britain', country: 'Great Britain', url: 'https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/' },
+  { id: 'great-britain', country: 'Britain', url: 'https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/' },
   { id: 'france', country: 'France', url: 'https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/' },
   { id: 'austria', country: 'Austria', url: 'https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/' },
   { id: 'belgium', country: 'Belgium', url: 'https://martinrobertwalsh.github.io/belgian-orchestral-music-1850-1950/' },
