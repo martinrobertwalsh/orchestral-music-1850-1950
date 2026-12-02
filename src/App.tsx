@@ -14,18 +14,20 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
 ];
 
 export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);const menuDialog=useRef<HTMLDialogElement>(null);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
-<section className="relative w-full min-h-[100svh] min-h-[max(100svh,36rem)] overflow-hidden" aria-label="Queen’s Hall">
+<section className="relative w-full min-h-[100svh] min-h-[max(100svh,44rem)] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background: 'radial-gradient(ellipse at 50% 37%, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.12) 27%, transparent 58%), radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.34) 100%)'}}/>
-<div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-5 sm:gap-7 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
+<div className="absolute inset-x-0 top-[16%] flex flex-col items-center gap-3 sm:gap-4 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
 <h1 style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:"0 2px 4px rgba(0,0,0,.95), 0 5px 12px rgba(0,0,0,.65)"}} className="text-[clamp(2.0625rem,4.125vw,4.375rem)] font-bold leading-none text-white">Forgotten Composers</h1>
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="text-[clamp(1.25rem,2.25vw,2.375rem)] leading-none text-[#e5c16b]">Orchestral Music 1850–1950</p>
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="text-[clamp(1rem,1.65vw,1.625rem)] leading-snug font-normal italic text-[#eee6d6]">Music the concerthall left behind</p>
+<p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="max-w-[38rem] text-[clamp(1.0625rem,1.6vw,1.5rem)] leading-snug font-normal text-[#eee6d6]">Rediscover forgotten orchestral music—complete works and samples, recreated from surviving scores.</p>
 </div>
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
 <nav aria-label="Information" className="absolute inset-x-0 bottom-[4%] flex justify-center gap-3 z-10">{(['Welcome','Menu','Contact'] as const).map(label=><button key={label} type="button" onClick={()=>label==='Welcome'?setWelcome(true):label==='Menu'?menuDialog.current?.showModal():setContact(true)} aria-haspopup={label==='Menu'?'dialog':undefined} className="w-28 min-h-8 px-2 py-1 font-serif text-lg font-normal tracking-wider uppercase text-[#e5c16b] hover:text-[#f3d994] [text-shadow:0_1px_4px_#000] cursor-pointer">{label}</button>)}</nav><nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
+  <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
   {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
