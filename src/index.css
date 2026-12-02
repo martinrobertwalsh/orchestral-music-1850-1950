@@ -37,3 +37,8 @@ nav[aria-label="Regional guides"] a span,nav[aria-label="Information"] button{fo
 nav[aria-label='Regional guides'] a span{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:0.25em;transition:text-decoration-color 180ms ease,color 180ms ease}
 nav[aria-label='Regional guides'] a:hover span,nav[aria-label='Regional guides'] a:focus-visible span{text-decoration-color:#e5c16b;color:#f3d994}
 @media(prefers-reduced-motion:reduce){nav[aria-label='Regional guides'] a span{transition:none}}
+
+/* Gentle hover enlargement for the index information links. */
+nav[aria-label='Information'] button{transition:transform 180ms ease,color 180ms ease}
+nav[aria-label='Information'] button:hover,nav[aria-label='Information'] button:focus-visible{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){nav[aria-label='Information'] button{transition:none}}
