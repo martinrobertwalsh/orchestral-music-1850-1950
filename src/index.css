@@ -32,3 +32,8 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 nav[aria-label="Regional guides"] a span,nav[aria-label="Information"] button{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:normal}
 
 #country-menu-title+button,dialog[aria-labelledby="country-menu-title"] a{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* Gold underline makes country links respond clearly to pointer and keyboard. */
+nav[aria-label='Regional guides'] a span{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:0.25em;transition:text-decoration-color 180ms ease,color 180ms ease}
+nav[aria-label='Regional guides'] a:hover span,nav[aria-label='Regional guides'] a:focus-visible span{text-decoration-color:#e5c16b;color:#f3d994}
+@media(prefers-reduced-motion:reduce){nav[aria-label='Regional guides'] a span{transition:none}}
