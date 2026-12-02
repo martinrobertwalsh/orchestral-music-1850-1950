@@ -16,7 +16,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
 export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);const menuDialog=useRef<HTMLDialogElement>(null);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
 <section className="relative w-full min-h-[100svh] min-h-[max(100svh,36rem)] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
-<div className="absolute inset-0 bg-black/15"/>
+<div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background: 'radial-gradient(ellipse at 50% 37%, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.12) 27%, transparent 58%), radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.34) 100%)'}}/>
 <div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-5 sm:gap-7 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
 <h1 style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:"0 2px 4px rgba(0,0,0,.95), 0 5px 12px rgba(0,0,0,.65)"}} className="text-[clamp(2.0625rem,4.125vw,4.375rem)] font-bold leading-none text-white">Forgotten Composers</h1>
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="text-[clamp(1.25rem,2.25vw,2.375rem)] leading-none text-[#e5c16b]">Orchestral Music 1850–1950</p>
