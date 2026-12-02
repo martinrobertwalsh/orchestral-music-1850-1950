@@ -26,10 +26,10 @@ export default function App(){const [welcome,setWelcome]=useState(false);return 
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
 <div className="relative z-10 flex min-h-24 flex-1 items-center justify-center py-4"><button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center inline-flex items-center justify-center rounded border border-[#b08a36] px-3.5 py-1 bg-white text-base sm:text-lg font-bold tracking-wider uppercase text-[#99712e] shadow-md hover:text-[#6f4d17] hover:scale-105 focus-visible:scale-105 transition-transform cursor-pointer">WELCOME</button></div>
-<nav aria-label="Regional guides" className="relative z-10 pb-[calc(12svh+1rem)]">
+<nav aria-label="Regional guides" className="relative z-10 pb-[calc(6svh+1rem)]">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
   <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
-  {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
+  {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className={"flex justify-center gap-3 px-3 sm:gap-6 "+(rowIndex===0?"mt-8 sm:mt-10":"")}>
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
         <span className="block text-center font-serif text-[18.75px] leading-tight font-normal text-white [text-shadow:0_1px_4px_#000] sm:text-[28.125px]">
