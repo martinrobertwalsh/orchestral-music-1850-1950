@@ -42,3 +42,9 @@ nav[aria-label='Regional guides'] a:hover span,nav[aria-label='Regional guides']
 nav[aria-label='Information'] button{transition:transform 180ms ease,color 180ms ease}
 nav[aria-label='Information'] button:hover,nav[aria-label='Information'] button:focus-visible{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){nav[aria-label='Information'] button{transition:none}}
+
+/* Warm parchment menus and quiet gold details. */
+[role="menu"][aria-label="Country websites"],dialog[aria-labelledby="country-menu-title"]{background-color:#f1e7d4;background-image:radial-gradient(ellipse at 20% 0%,rgba(255,252,241,.55),transparent 70%),linear-gradient(115deg,rgba(170,132,66,.045),transparent 50%,rgba(170,132,66,.07));border-color:#bda77e;color:#493b29}
+[data-country-menu]>div{color:#766344;border-color:#cdbd9c}
+[data-country-menu] a{color:#493b29;border-color:rgba(164,137,91,.23)}
+[data-country-menu] a:hover,[data-country-menu] a:focus-visible{background-color:#e8d9ba;color:#694b1c}
