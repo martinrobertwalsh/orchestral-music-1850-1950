@@ -20,7 +20,6 @@ export default function App(){const [welcome,setWelcome]=useState(false);return 
 <div className="relative flex flex-col items-center gap-3 sm:gap-4 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
 <h1 style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:"0 2px 4px rgba(0,0,0,.95), 0 5px 12px rgba(0,0,0,.65)"}} className="text-[clamp(2.0625rem,4.125vw,4.375rem)] font-bold leading-none text-white">Forgotten Composers</h1>
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="text-[clamp(1.25rem,2.25vw,2.375rem)] leading-none text-[#e5c16b]">Orchestral Music 1850–1950</p>
-<p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="text-[clamp(0.9375rem,1.25vw,1.125rem)] leading-snug font-normal italic text-[#eee6d6]">Music the concerthall left behind</p>
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="max-w-[38rem] text-[clamp(1rem,1.65vw,1.625rem)] leading-snug font-normal text-[#eee6d6]">&ldquo;Hear complete works and samples of forgotten orchestral music, recreated from surviving scores.&rdquo;</p>
 </div>
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
