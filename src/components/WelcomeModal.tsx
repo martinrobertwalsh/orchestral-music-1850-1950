@@ -57,7 +57,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
         <div className="p-6 sm:p-8 space-y-4 font-serif text-stone-800 text-base sm:text-lg leading-relaxed rounded-b-lg">
           <p className="text-lg sm:text-xl italic text-amber-900">&ldquo;Music the concerthall left behind&rdquo;</p>
           <p>
-            Welcome to this website, which explores orchestral music written between 1850 and 1950. My focus is on composers whose work has sadly fallen into oblivion. By searching for orchestral scores from various sources I have hopefully created decent renditions of their music using Sibelius and Noteperformer software.
+            Welcome to this website, which explores orchestral music written between 1850 and 1950. My focus is on composers whose work has sadly fallen into oblivion. By searching for orchestral scores from various sources I have created good quality renditions of their music using Sibelius and Noteperformer software.
           </p>
           <p>
             We can at last hear their music brought back to life; music which has for too long been forgotten, and in some cases never performed.
