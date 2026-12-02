@@ -27,7 +27,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);return 
 
 <nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
-  <button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center px-3 py-1 text-lg font-normal tracking-wider uppercase text-[#e5c16b] hover:text-[#f3d994] hover:scale-110 focus-visible:scale-110 transition-transform [text-shadow:0_1px_4px_#000] cursor-pointer">WELCOME</button>
+  <button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center inline-flex items-center justify-center rounded px-7 py-2.5 bg-black text-xl sm:text-2xl font-normal tracking-wider uppercase text-[#e5c16b] shadow-lg hover:text-[#f3d994] hover:scale-105 focus-visible:scale-105 transition-transform [text-shadow:0_1px_4px_#000] cursor-pointer">WELCOME</button>
   <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
   {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className="flex justify-center gap-3 px-3 sm:gap-6">
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
