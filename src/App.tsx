@@ -13,7 +13,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
   { id: 'germany', country: 'Germany', url: 'https://martinrobertwalsh.github.io/german-orchestral-music-1850-1950/' },
 ];
 
-export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
+export default function App(){const [welcome,setWelcome]=useState(false);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
 <section className="relative w-full min-h-[100svh] min-h-[max(100svh,44rem)] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background: 'radial-gradient(ellipse at 50% 37%, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.12) 27%, transparent 58%), radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.34) 100%)'}}/>
@@ -25,7 +25,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 </div>
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
-<nav aria-label="Information" className="absolute inset-x-0 bottom-[4%] flex justify-center z-10"><button type="button" onClick={()=>setContact(true)} className="w-28 min-h-8 px-2 py-1 font-serif text-lg font-normal tracking-wider uppercase text-[#e5c16b] hover:text-[#f3d994] [text-shadow:0_1px_4px_#000] cursor-pointer">CONTACT</button></nav><nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
+<nav aria-label="Regional guides" className="absolute inset-x-0 bottom-[12%] z-10 py-4">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
   <button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center px-3 py-1 text-lg font-normal tracking-wider uppercase text-[#e5c16b] hover:text-[#f3d994] hover:scale-110 focus-visible:scale-110 transition-transform [text-shadow:0_1px_4px_#000] cursor-pointer">WELCOME</button>
   <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
@@ -48,4 +48,4 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
   </div>
 </nav>
 </section>
-<WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/><ContactModal isOpen={contact} onClose={()=>setContact(false)}/></div>;}
+<WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/></div>;}
