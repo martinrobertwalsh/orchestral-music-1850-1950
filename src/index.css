@@ -58,3 +58,6 @@ nav[aria-label='Information'] button:hover,nav[aria-label='Information'] button:
 button[aria-label^='Close' i]{min-width:2.5rem;min-height:2.5rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 button[aria-label^='Close' i] svg{width:1.625rem!important;height:1.625rem!important}
 button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
+
+/* Cormorant typography throughout the welcome popup. */
+[aria-labelledby='welcome-modal-title'],[aria-labelledby='welcome-modal-title'] *{font-family:'Cormorant Garamond',Georgia,serif!important}
