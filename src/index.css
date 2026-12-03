@@ -62,3 +62,34 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 
 /* Cormorant typography throughout the welcome popup. */
 [aria-labelledby='welcome-modal-title'],[aria-labelledby='welcome-modal-title'] *{font-family:'Cormorant Garamond',Georgia,serif!important}
+
+
+/* Keep both country rows visible on short landscape tablet screens. */
+@media (orientation: landscape) and (min-width: 768px) and (max-height: 720px) {
+  .index-hero {
+    min-height: 100svh;
+    padding-top: clamp(3.25rem, 10svh, 4.5rem);
+  }
+
+  .index-welcome {
+    min-height: 4rem;
+    padding-block: .5rem;
+  }
+
+  .index-guides {
+    padding-bottom: 1rem;
+  }
+
+  .index-guide-rows {
+    gap: .5rem;
+  }
+
+  .index-guide-rows > ul:first-of-type {
+    margin-top: .5rem;
+  }
+
+  .index-guide-rows a {
+    min-height: 3rem;
+    padding-block: .5rem;
+  }
+}

@@ -14,7 +14,7 @@ const DEFAULT_ENTRIES: ContentsEntry[] = [
 ];
 
 export default function App(){const [welcome,setWelcome]=useState(false);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
-<section className="relative flex flex-col w-full min-h-[max(100svh,44rem)] pt-[16svh] overflow-hidden" aria-label="Queen’s Hall">
+<section className="index-hero relative flex flex-col w-full min-h-[max(100svh,44rem)] pt-[16svh] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background: 'radial-gradient(ellipse at 50% 37%, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.12) 27%, transparent 58%), radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.34) 100%)'}}/>
 <div className="relative flex flex-col items-center gap-3 sm:gap-4 text-center font-serif px-4" style={{textShadow:'0 2px 6px rgba(0,0,0,.9)'}}>
@@ -24,9 +24,9 @@ export default function App(){const [welcome,setWelcome]=useState(false);return 
 </div>
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
-<div className="relative z-10 flex min-h-24 flex-1 items-center justify-center py-4"><button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center inline-flex items-center justify-center rounded border border-[#b08a36] px-1.5 py-0 bg-[#f5f1e8] text-sm sm:text-base leading-tight font-bold tracking-wider uppercase text-black shadow-md hover:text-black hover:bg-[#ece5d7] hover:scale-105 focus-visible:scale-105 transition-transform cursor-pointer">WELCOME</button></div>
-<nav aria-label="Regional guides" className="relative z-10 pb-[calc(3svh+1rem)]">
-  <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
+<div className="index-welcome relative z-10 flex min-h-24 flex-1 items-center justify-center py-4"><button type="button" onClick={()=>setWelcome(true)} style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="self-center inline-flex items-center justify-center rounded border border-[#b08a36] px-1.5 py-0 bg-[#f5f1e8] text-sm sm:text-base leading-tight font-bold tracking-wider uppercase text-black shadow-md hover:text-black hover:bg-[#ece5d7] hover:scale-105 focus-visible:scale-105 transition-transform cursor-pointer">WELCOME</button></div>
+<nav aria-label="Regional guides" className="index-guides relative z-10 pb-[calc(3svh+1rem)]">
+  <div className="index-guide-rows mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
   <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
   {[['great-britain','france','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className={"flex justify-center gap-3 px-3 sm:gap-6 "+(rowIndex===0?"mt-8 sm:mt-10":"")}>
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
