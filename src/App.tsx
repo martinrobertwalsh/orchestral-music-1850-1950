@@ -28,7 +28,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);return 
 <nav aria-label="Regional guides" className="relative z-10 pb-[calc(3svh+1rem)]">
   <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:gap-5">
   <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="px-4 text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
-  {[['great-britain','france','belgium','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className={"flex justify-center gap-3 px-3 sm:gap-6 "+(rowIndex===0?"mt-8 sm:mt-10":"")}>
+  {[['great-britain','france','russia'],['austria','germany','usa']].map((row,rowIndex)=><ul key={rowIndex} className={"flex justify-center gap-3 px-3 sm:gap-6 "+(rowIndex===0?"mt-8 sm:mt-10":"")}>
     {row.map(id => DEFAULT_ENTRIES.find(entry=>entry.id===id)!).map(entry => {
       const content = <>
         <span className="block text-center font-serif text-[18.75px] leading-tight font-normal text-white [text-shadow:0_1px_4px_#000] sm:text-[28.125px]">
