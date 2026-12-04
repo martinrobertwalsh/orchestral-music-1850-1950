@@ -93,3 +93,5 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
     padding-block: .5rem;
   }
 }
+
+.menu-quick-links > button:hover { font-weight: 700; text-decoration: none; }
