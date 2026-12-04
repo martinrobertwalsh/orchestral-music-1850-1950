@@ -1,9 +1,9 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Menu,X} from 'lucide-react';
 import {CountryMenuLinks} from './components/CountryMenuLinks';
 import {WelcomeModal} from './components/WelcomeModal';
 import {ContactModal} from './components/ContactModal';
-export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);const menu=useRef<HTMLDialogElement>(null);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
+export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);const menu=useRef<HTMLDialogElement>(null);useEffect(()=>{const reopen=()=>menu.current?.showModal();window.addEventListener('fc-reopen-menu',reopen);return()=>window.removeEventListener('fc-reopen-menu',reopen);},[]);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
 <section className="index-hero relative flex flex-col w-full min-h-[max(100svh,44rem)] pt-[16svh] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
 <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background: 'radial-gradient(ellipse at 50% 37%, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.12) 27%, transparent 58%), radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.34) 100%)'}}/>
@@ -23,8 +23,8 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 <div className="flex items-center justify-between mb-3"><h2 id="country-menu-title" className="font-serif text-xl">Menu</h2><button type="button" aria-label="Close menu" onClick={()=>menu.current?.close()} className="cursor-pointer"><X/></button></div>
 <div className="menu-quick-links grid grid-cols-3 items-center gap-2 rounded border border-[#bda77e] bg-[#f4eddf] px-3 py-2 mb-4 font-serif text-sm sm:text-base text-amber-900">
 <button type="button" onClick={()=>menu.current?.close()} className="justify-self-start cursor-pointer">HOME PAGE</button>
-<button type="button" onClick={()=>{menu.current?.close();setWelcome(true);}} className="justify-self-center cursor-pointer">WELCOME</button>
-<button type="button" onClick={()=>{menu.current?.close();setContact(true);}} className="justify-self-end cursor-pointer">CONTACT</button>
+<button type="button" data-menu-popup="welcome" onClick={()=>{menu.current?.close();setWelcome(true);}} className="justify-self-center cursor-pointer">WELCOME</button>
+<button type="button" data-menu-popup="contact" onClick={()=>{menu.current?.close();setContact(true);}} className="justify-self-end cursor-pointer">CONTACT</button>
 </div>
 <CountryMenuLinks onSelect={()=>menu.current?.close()}/>
 </dialog>
