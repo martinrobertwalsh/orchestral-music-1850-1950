@@ -18,6 +18,10 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
 <button type="button" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()} className="index-composer-link">Explore the composers <span aria-hidden="true">→</span></button>
 </nav>
+<section className="index-featured-audio" aria-labelledby="featured-audio-title">
+<h2 id="featured-audio-title">Featured audio: William Henry Speer - Nocturne for strings</h2>
+<audio controls preload="none" aria-label="William Henry Speer — Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" />
+</section>
 </section>
 <dialog ref={menu} aria-labelledby="country-menu-title" className="m-auto w-[460px] max-w-[calc(100vw-2rem)] max-h-[85dvh] overflow-y-auto rounded-lg border border-[#bda77e] bg-[#f1e7d4] p-4 sm:p-5 text-[#493b29] shadow-2xl backdrop:bg-stone-950/75" onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)menu.current?.close();}}}>
 <div className="flex items-center justify-between mb-3"><h2 id="country-menu-title" className="font-serif text-xl">Menu</h2><button type="button" aria-label="Close menu" onClick={()=>menu.current?.close()} className="cursor-pointer"><X/></button></div>
