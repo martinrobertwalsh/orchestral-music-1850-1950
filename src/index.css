@@ -103,7 +103,7 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 
 .index-featured-audio{position:absolute;bottom:5svh;left:50%;transform:translateX(-50%);width:min(38rem,calc(100% - 2rem));text-align:center}
 .index-featured-audio h2{margin:0 0 .75rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.125rem,2vw,1.5rem);font-weight:400;line-height:1.25;color:#e5c16b;text-shadow:0 2px 5px #000}
-.index-featured-audio audio{display:block;width:100%;height:40px}
+.index-featured-audio audio{display:block;width:min(15.2rem,100%);height:40px;margin-inline:auto}
 .index-featured-audio audio::-webkit-media-controls-panel{background:#dfd3bb}
 @media(orientation:landscape) and (max-height:540px){.index-hero{min-height:44rem}}
 
