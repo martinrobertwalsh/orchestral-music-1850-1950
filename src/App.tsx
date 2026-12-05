@@ -15,7 +15,6 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 <div className="absolute right-3 top-3 sm:right-6 sm:top-4 text-right font-serif text-[#e5c16b]" style={{textShadow:'0 1px 4px #000'}}><p className="text-xs sm:text-base font-bold tracking-widest uppercase">Queen’s Hall</p><p className="mt-1 text-[8px] sm:text-xs tracking-wide text-stone-100">Langham Place, London · 1893–1941</p></div>
 
 <nav aria-label="Explore countries" className="index-explore absolute left-0 right-0 top-[56%] z-10 flex flex-col items-center gap-4 px-4">
-<p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
 <button type="button" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()} className="index-composer-link">Explore the composers <span aria-hidden="true">→</span></button>
 </nav>
 <section className="index-featured-audio" aria-labelledby="featured-audio-title">
