@@ -102,7 +102,7 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 @media(prefers-reduced-motion:reduce){.index-composer-link{transition:none}}
 
 .index-featured-audio{position:absolute;bottom:5svh;left:50%;transform:translateX(-50%);width:min(38rem,calc(100% - 2rem));text-align:center}
-.index-featured-audio h2{margin:0 0 .75rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.125rem,2vw,1.5rem);font-weight:400;line-height:1.25;color:#e5c16b;text-shadow:0 2px 5px #000}
+.index-featured-audio h2{margin:0 0 .75rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.125rem,2vw,1.5rem);font-weight:400;line-height:1.25;color:#ffffff;text-shadow:0 2px 5px #000}
 .index-featured-audio audio{display:none}
 .featured-audio-play{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #d3b364;border-radius:0;background:rgba(21,19,16,.65);color:#e5c16b;cursor:pointer;transition:background 180ms ease,color 180ms ease}
 .featured-audio-play:hover,.featured-audio-play:focus-visible{background:#3e3422;color:#ffe5a1;outline:1px solid #e5c16b;outline-offset:3px}
