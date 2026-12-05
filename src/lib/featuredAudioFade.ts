@@ -15,8 +15,8 @@ export function initFeaturedAudioFade(){
   const fadeIn=(now:number)=>{
    if(leaving||audio.paused)return;
    if(audio.readyState>=3&&!audio.seeking)elapsed+=now-last;
-   last=now;audio.volume=targetVolume*Math.min(1,elapsed/2000);
-   if(elapsed<2000)fadeInFrame=requestAnimationFrame(fadeIn);
+   last=now;audio.volume=targetVolume*Math.min(1,elapsed/1000);
+   if(elapsed<1000)fadeInFrame=requestAnimationFrame(fadeIn);
   };
   fadeInFrame=requestAnimationFrame(fadeIn);
  },true);

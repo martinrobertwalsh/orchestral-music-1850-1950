@@ -3,6 +3,7 @@ import {X} from 'lucide-react';
 import {CountryMenuLinks} from './components/CountryMenuLinks';
 import {WelcomeModal} from './components/WelcomeModal';
 import {ContactModal} from './components/ContactModal';
+import {FeaturedAudio} from './components/FeaturedAudio';
 export default function App(){const [welcome,setWelcome]=useState(false);const [contact,setContact]=useState(false);const menu=useRef<HTMLDialogElement>(null);useEffect(()=>{const reopen=()=>menu.current?.showModal();window.addEventListener('fc-reopen-menu',reopen);return()=>window.removeEventListener('fc-reopen-menu',reopen);},[]);return <div className="min-h-screen bg-[#151310] text-[#1C1917]">
 <section className="index-hero relative flex flex-col w-full min-h-[max(100svh,44rem)] pt-[16svh] overflow-hidden" aria-label="Queen’s Hall">
 <img src={import.meta.env.BASE_URL+'queens-hall-no-caption.webp'} alt="Queen’s Hall, London" className="absolute inset-0 w-full h-full object-cover object-center"/>
@@ -19,7 +20,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 </nav>
 <section className="index-featured-audio" aria-labelledby="featured-audio-title">
 <h2 id="featured-audio-title">Featured audio: William Henry Speer - Nocturne for strings</h2>
-<audio controls preload="none" aria-label="William Henry Speer — Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" />
+<FeaturedAudio/>
 </section>
 </section>
 <dialog ref={menu} aria-labelledby="country-menu-title" className="m-auto w-[460px] max-w-[calc(100vw-2rem)] max-h-[85dvh] overflow-y-auto rounded-lg border border-[#bda77e] bg-[#f1e7d4] p-4 sm:p-5 text-[#493b29] shadow-2xl backdrop:bg-stone-950/75" onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)menu.current?.close();}}}>
