@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {Menu,X} from 'lucide-react';
+import {X} from 'lucide-react';
 import {CountryMenuLinks} from './components/CountryMenuLinks';
 import {WelcomeModal} from './components/WelcomeModal';
 import {ContactModal} from './components/ContactModal';
@@ -16,7 +16,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 
 <nav aria-label="Explore countries" className="index-explore absolute left-0 right-0 top-[56%] z-10 flex flex-col items-center gap-4 px-4">
 <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif",textShadow:'0 1px 4px #000'}} className="text-center text-lg sm:text-xl font-normal tracking-wide text-[#e5c16b]">Choose a country to explore</p>
-<button type="button" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()} className="inline-flex min-h-[38px] w-36 items-center justify-center gap-2 rounded border border-[#ad8b43] bg-[#f0e2bd] px-4 py-2 font-serif text-base font-semibold tracking-wider text-[#211c15] shadow-lg hover:bg-[#e8d5a6] cursor-pointer"><Menu className="w-[18px] h-[18px]" aria-hidden="true"/>MENU</button>
+<button type="button" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()} className="index-composer-link">Explore the composers <span aria-hidden="true">→</span></button>
 </nav>
 </section>
 <dialog ref={menu} aria-labelledby="country-menu-title" className="m-auto w-[460px] max-w-[calc(100vw-2rem)] max-h-[85dvh] overflow-y-auto rounded-lg border border-[#bda77e] bg-[#f1e7d4] p-4 sm:p-5 text-[#493b29] shadow-2xl backdrop:bg-stone-950/75" onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)menu.current?.close();}}}>

@@ -95,3 +95,8 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 }
 
 .menu-quick-links > button:hover { font-weight: 700; text-decoration: none; }
+
+.index-composer-link{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;padding:4px 8px;border:0;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:400;line-height:1.2;color:#e5c16b;text-shadow:0 2px 5px #000;cursor:pointer;transition:color 220ms ease,text-shadow 220ms ease}
+.index-composer-link:hover,.index-composer-link:focus-visible{color:#f5d98e;text-shadow:0 2px 5px #000,0 0 12px rgba(229,193,107,.55)}
+.index-composer-link:focus-visible{outline:1px solid #e5c16b;outline-offset:5px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.index-composer-link{transition:none}}
