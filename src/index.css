@@ -95,3 +95,34 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 }
 
 .menu-quick-links > button:hover { font-weight: 700; text-decoration: none; }
+
+/* Queen’s Hall landing page: direct country routes and a first listening choice. */
+.index-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;width:100%;min-height:max(100svh,44rem);padding:1.5rem 2rem;color:#f7f2e7;background:#12100e;font-family:'Cormorant Garamond',Georgia,serif;isolation:isolate}
+.index-hall-image,.index-vignette{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.index-hall-image{object-fit:cover;object-position:center}
+.index-vignette{background:radial-gradient(ellipse at center,rgba(15,12,9,.48),rgba(10,8,6,.84))}
+.index-top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.index-about-links{display:flex;flex-wrap:wrap;gap:.7rem 1.25rem;max-width:55%}
+.index-about-links button{display:inline-flex;align-items:center;gap:.4rem;padding:0 0 2px;background:transparent;border:0;border-bottom:1px solid rgba(230,200,138,.25);font:400 .78rem/1.6 'Inter',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e6c88a;cursor:pointer;transition:border-color .2s}
+.index-about-links button:hover{border-bottom-color:#e6c88a}
+.index-venue{text-align:right;text-shadow:0 2px 6px #000}
+.index-venue strong{display:block;color:#e6c88a;font-size:.85rem;letter-spacing:.12em}
+.index-venue span{display:block;font-size:.85rem;opacity:.9;margin-top:3px}
+.index-hero-center{width:100%;max-width:720px;margin:2rem auto;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.index-hero-center h1{font-family:inherit;font-size:clamp(2.5rem,6vw,4.25rem);font-weight:600;letter-spacing:.02em;line-height:1.05;color:#f7f2e7;text-shadow:0 4px 18px rgba(0,0,0,.85)}
+.index-subtitle{font-size:clamp(1.2rem,2.5vw,1.65rem);color:#e6c88a;margin-top:.4rem;letter-spacing:.05em}
+.index-tagline{font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.5;margin:1.25rem auto 2rem;max-width:560px;color:#f7f2e7}
+.index-explore-label{font:400 .75rem/1.5 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#e6c88a;margin-bottom:.85rem}
+.index-country-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.index-country-pill{flex:0 1 calc(25% - .6rem);min-width:105px;display:flex;align-items:center;justify-content:center;font:500 .85rem/1.5 'Inter',Arial,sans-serif;color:#f7f2e7;background:rgba(24,20,16,.78);border:1px solid rgba(230,200,138,.25);padding:.55rem 1.1rem;border-radius:4px;text-decoration:none;backdrop-filter:blur(4px);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.index-country-pill:hover,.index-country-pill:focus-visible{background:#e6c88a;color:#181410;border-color:#e6c88a;transform:translateY(-1px)}
+.index-featured-player{max-width:680px;width:100%;margin:0 auto;padding:.85rem 1.25rem;background:rgba(18,15,12,.88);border:1px solid rgba(230,200,138,.25);border-radius:6px;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.index-track-meta{min-width:0;text-align:left}
+.index-track-badge{font:400 .68rem/1.5 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#e6c88a}
+.index-track-title{font-size:1.15rem;font-weight:600;margin-top:.2rem}
+.index-work-link{font-size:.95rem;color:#e6c88a;text-underline-offset:.2em}
+.index-work-link:hover{text-decoration:underline}
+.index-featured-player audio{height:34px;width:280px;max-width:100%;color-scheme:dark}
+.index-hero :is(a,button):focus-visible{outline:2px solid #e6c88a;outline-offset:4px}
+@media(max-width:600px){.index-hero{padding:1rem;gap:1.5rem;min-height:100svh}.index-hero-center{margin:1.5rem auto}.index-venue span{max-width:145px;font-size:.75rem}.index-venue strong{font-size:.78rem}.index-about-links button{font-size:.65rem;letter-spacing:.05em}.index-country-pill{flex-basis:calc(50% - .6rem)}.index-featured-player{padding:.85rem 1rem}.index-featured-player audio{width:100%}}
+@media(prefers-reduced-motion:reduce){.index-country-pill{transition:none}}
