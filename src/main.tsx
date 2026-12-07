@@ -1,3 +1,4 @@
+import {initAnalytics,trackPage} from './lib/analytics';
 import {initMenuModalReturn} from './lib/menuModalReturn';
 import {initFeaturedAudioFade} from './lib/featuredAudioFade';
 import {initModalScrollLock} from './lib/modalScrollLock';
@@ -10,3 +11,6 @@ createRoot(document.getElementById('root')!).render(<App />);
 initModalScrollLock();
 initMenuModalReturn();
 initFeaturedAudioFade();
+
+initAnalytics();
+trackPage('/main-index/','Main landing page — Forgotten Composers');
