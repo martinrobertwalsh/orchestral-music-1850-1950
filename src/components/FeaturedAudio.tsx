@@ -1,6 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {LoaderCircle,Pause,Play} from 'lucide-react';
 
+const MOVEMENT_START=738.4032708333333;
+const MOVEMENT_END=1264.9534791666665;
+
 export function FeaturedAudio(){
  const audio=useRef<HTMLAudioElement>(null);
  const starting=useRef(false);
@@ -14,6 +17,7 @@ export function FeaturedAudio(){
   if(!element.paused){element.pause();return;}
   cancelFade();const request=++attempt.current;setError('');starting.current=true;setLoading(true);
   if(element.error||element.networkState===HTMLMediaElement.NETWORK_EMPTY)element.load();
+  if(Number.isFinite(element.duration)&&(element.currentTime<MOVEMENT_START||element.currentTime>=MOVEMENT_END))element.currentTime=MOVEMENT_START;
   element.muted=false;element.volume=0;
   // Keep play() directly inside the user gesture, including on a fresh page load.
   element.play().then(()=>{
@@ -25,8 +29,8 @@ export function FeaturedAudio(){
   }).catch(()=>{if(request!==attempt.current)return;cancelFade();element.volume=1;starting.current=false;setLoading(false);setPlaying(false);setError('Unable to start the recording. Please try again.');});
  };
  return <>
- <audio ref={audio} preload="auto" aria-label="William Henry Speer — Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" onPlay={()=>setLoading(true)} onPlaying={()=>{starting.current=false;setPlaying(true);setLoading(false);}} onWaiting={()=>setLoading(true)} onPause={()=>{cancelFade();attempt.current++;starting.current=false;if(audio.current)audio.current.volume=1;setPlaying(false);setLoading(false);}} onEnded={()=>{cancelFade();starting.current=false;setPlaying(false);setLoading(false);}} onError={()=>{cancelFade();if(audio.current)audio.current.volume=1;starting.current=false;setLoading(false);setPlaying(false);setError('Recording unavailable. Please try again.');}}/>
- <button type="button" className="featured-audio-play" aria-label={loading&&!playing?'Loading Nocturne for strings':playing?'Pause Nocturne for strings':'Play Nocturne for strings'} aria-busy={loading} title={loading?'Loading recording…':playing?'Pause':'Play'} onClick={toggle}>{loading?<LoaderCircle size={21} className="animate-spin" aria-hidden="true"/>:playing?<Pause size={21} fill="currentColor" aria-hidden="true"/>:<Play size={21} fill="currentColor" aria-hidden="true"/>}</button>
+ <audio ref={audio} preload="auto" aria-label="Ernst Pauer — Symphony No. 1: 2nd movement (Scherzo)" src="https://archive.org/download/pauer-symphony-no-1/Pauer%20Symphony%20No%201.mp3#t=738.403271,1264.953479" onLoadedMetadata={event=>{event.currentTarget.currentTime=MOVEMENT_START;}} onTimeUpdate={event=>{const element=event.currentTarget;if(element.paused)return;if(element.currentTime>=MOVEMENT_END){element.pause();element.currentTime=MOVEMENT_START;}else if(element.currentTime>MOVEMENT_END-8){element.volume=Math.max(0,(MOVEMENT_END-element.currentTime)/8);}}} onPlay={()=>setLoading(true)} onPlaying={()=>{starting.current=false;setPlaying(true);setLoading(false);}} onWaiting={()=>setLoading(true)} onPause={()=>{cancelFade();attempt.current++;starting.current=false;if(audio.current)audio.current.volume=1;setPlaying(false);setLoading(false);}} onEnded={()=>{cancelFade();starting.current=false;setPlaying(false);setLoading(false);}} onError={()=>{cancelFade();if(audio.current)audio.current.volume=1;starting.current=false;setLoading(false);setPlaying(false);setError('Recording unavailable. Please try again.');}}/>
+ <button type="button" className="featured-audio-play" aria-label={loading&&!playing?'Loading Pauer second movement':playing?'Pause Pauer second movement':'Play Pauer second movement'} aria-busy={loading} title={loading?'Loading recording…':playing?'Pause':'Play'} onClick={toggle}>{loading?<LoaderCircle size={21} className="animate-spin" aria-hidden="true"/>:playing?<Pause size={21} fill="currentColor" aria-hidden="true"/>:<Play size={21} fill="currentColor" aria-hidden="true"/>}</button>
  {error&&<p role="alert" className="mt-2 text-sm text-[#e5c16b]">{error}</p>}
  </>;
 }

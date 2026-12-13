@@ -19,7 +19,7 @@ export default function App(){const [welcome,setWelcome]=useState(false);const [
 <button type="button" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()} className="index-composer-link">Explore the composers <span aria-hidden="true">→</span></button>
 </nav>
 <section className="index-featured-audio" aria-labelledby="featured-audio-title">
-<h2 id="featured-audio-title">Featured audio: William Henry Speer - Nocturne for strings</h2>
+<h2 id="featured-audio-title">Featured audio: Ernst Pauer — Symphony No. 1, 2nd movement (Scherzo)</h2>
 <FeaturedAudio/>
 </section>
 </section>
