@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {LoaderCircle,Pause,Play} from 'lucide-react';
+import {Pause,Play} from 'lucide-react';
 
 const MOVEMENT_START=738.4032708333333;
 const MOVEMENT_END=1264.9534791666665;
@@ -30,7 +30,8 @@ export function FeaturedAudio(){
  };
  return <>
  <audio ref={audio} preload="auto" aria-label="Ernst Pauer — Symphony No. 1: 2nd movement (Scherzo)" src="https://archive.org/download/pauer-symphony-no-1/Pauer%20Symphony%20No%201.mp3#t=738.403271,1264.953479" onLoadedMetadata={event=>{event.currentTarget.currentTime=MOVEMENT_START;}} onTimeUpdate={event=>{const element=event.currentTarget;if(element.paused)return;if(element.currentTime>=MOVEMENT_END){element.pause();element.currentTime=MOVEMENT_START;}else if(element.currentTime>MOVEMENT_END-8){element.volume=Math.max(0,(MOVEMENT_END-element.currentTime)/8);}}} onPlay={()=>setLoading(true)} onPlaying={()=>{starting.current=false;setPlaying(true);setLoading(false);}} onWaiting={()=>setLoading(true)} onPause={()=>{cancelFade();attempt.current++;starting.current=false;if(audio.current)audio.current.volume=1;setPlaying(false);setLoading(false);}} onEnded={()=>{cancelFade();starting.current=false;setPlaying(false);setLoading(false);}} onError={()=>{cancelFade();if(audio.current)audio.current.volume=1;starting.current=false;setLoading(false);setPlaying(false);setError('Recording unavailable. Please try again.');}}/>
- <button type="button" className="featured-audio-play" aria-label={loading&&!playing?'Loading Pauer second movement':playing?'Pause Pauer second movement':'Play Pauer second movement'} aria-busy={loading} title={loading?'Loading recording…':playing?'Pause':'Play'} onClick={toggle}>{loading?<LoaderCircle size={21} className="animate-spin" aria-hidden="true"/>:playing?<Pause size={21} fill="currentColor" aria-hidden="true"/>:<Play size={21} fill="currentColor" aria-hidden="true"/>}</button>
+ <button type="button" className="featured-audio-play" aria-label={loading&&!playing?'Loading Pauer second movement':playing?'Pause Pauer second movement':'Play Pauer second movement'} aria-busy={loading} title={loading?'Loading recording…':playing?'Pause':'Play'} onClick={toggle}>{playing?<Pause size={21} fill="currentColor" aria-hidden="true"/>:<Play size={21} fill="currentColor" aria-hidden="true"/>}</button>
+ {loading&&<span role="status" className="ml-2 text-sm text-[#e5c16b]">Loading audio…</span>}
  {error&&<p role="alert" className="mt-2 text-sm text-[#e5c16b]">{error}</p>}
  </>;
 }
