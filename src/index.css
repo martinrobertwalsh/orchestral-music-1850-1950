@@ -115,5 +115,5 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 .featured-audio-play svg{width:15px;height:15px}
 
 @keyframes audio-loading-pulse{0%,100%{opacity:1}50%{opacity:.55}}
-.audio-loading-label{animation:audio-loading-pulse 2.2s ease-in-out infinite}
+.audio-loading-label{animation:audio-loading-pulse 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.audio-loading-label{animation:none}}
